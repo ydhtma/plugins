@@ -40,7 +40,7 @@ This path makes the plugin immediately available to Cursor without any install s
    - optional `CHANGELOG.md`
 4. Populate `plugin.json`:
    - Required: `name`
-   - Recommended: `version`, `description`, `author`, `license`, `keywords`
+   - Recommended: `displayName`, `version`, `description`, `author`, `license`, `keywords`, `category`, `tags`
    - Add explicit component paths only when non-default discovery is needed.
 5. Create component files with valid frontmatter:
    - Rules: `.mdc` with `description`, `alwaysApply`, optional `globs`
@@ -50,7 +50,8 @@ This path makes the plugin immediately available to Cursor without any install s
 6. If repository uses `.cursor-plugin/marketplace.json`, add plugin entry:
    - `name`
    - `source`
-   - optional metadata (`description`, `keywords`, `category`, `tags`)
+   - optional `description` and `minClientVersions` only. The marketplace schema rejects other entry keys, so keep `keywords`, `category`, and `tags` in the plugin's own `plugin.json`, not in the marketplace entry.
+   - If the repository README has a plugin table, add the plugin's row there too, with a description that matches the marketplace entry.
 7. Ensure all manifest paths are relative, valid, and do not use absolute paths or parent traversal.
 
 ## Guardrails

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed the scaffold and submission-review skills so marketplace entries only use schema-supported keys, with discovery metadata kept in `plugin.json`, and README plugin table rows stay in sync.
+
 ## 1.0.0
 
 - Initial release of the `create-plugin` meta plugin.

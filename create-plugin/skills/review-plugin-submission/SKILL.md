@@ -29,6 +29,8 @@ A plugin is implemented and needs a final quality check before submission or rel
 4. Verify repository integration:
    - For marketplace repos, plugin entry exists in `.cursor-plugin/marketplace.json`
    - `source` resolves to plugin directory and names are unique
+   - Marketplace entry uses only `name`, `source`, and optionally `description` and `minClientVersions`. Discovery metadata such as `keywords`, `category`, and `tags` belongs in `plugin.json`; the marketplace schema rejects it in the entry.
+   - If the repository README has a plugin table, the plugin has a row there and its description matches the marketplace entry
 5. Verify documentation quality:
    - `README.md` states purpose, installation, and component coverage
    - optional logo path is valid and repository-hosted
@@ -40,7 +42,8 @@ A plugin is implemented and needs a final quality check before submission or rel
 - No broken file references
 - No missing frontmatter on skills/rules/agents/commands
 - Plugin scope is clear and focused
-- Marketplace registration complete (if multi-plugin repo)
+- Marketplace registration complete (if multi-plugin repo), with no unsupported entry keys
+- README plugin table row present and in sync (if the repo has one)
 
 ## Output
 
